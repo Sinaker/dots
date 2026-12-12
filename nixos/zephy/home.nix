@@ -14,6 +14,11 @@ in
   home.homeDirectory = "/home/zephy";
   home.stateVersion = "26.05";
 
+  #########################
+  # DOTS
+  xdg.configFile."hypr".source =
+    "${config.home.homeDirectory}/dots/config/hypr";
+  #########################
   programs.bash = {
     enable = true;
 
@@ -72,7 +77,7 @@ in
     tree
     dolphin-emu
     vscodium
-
+    discord
     pinta
     gnome-calculator
   ];
@@ -83,7 +88,6 @@ in
     enable = true;
 
     packages = [
-      "com.discordapp.Discord"
       "io.github.TeamWheelWizard.WheelWizard"
       "com.super_productivity.SuperProductivity"
       "info.cemu.Cemu"
