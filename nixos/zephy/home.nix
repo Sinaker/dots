@@ -76,12 +76,14 @@ in
   home.packages = with pkgs; [
     fastfetch
     tree
-    dolphin-emu
+    qdirstat
     vscodium
     discord
     pinta
     gnome-calculator
     prismlauncher-nodrm
+    omp
+    botw
   ];
 
 

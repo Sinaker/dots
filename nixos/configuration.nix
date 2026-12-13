@@ -135,7 +135,7 @@
   users.users."zephy" = {
     isNormalUser = true;
     description = "Kanishk";
-    extraGroups = [ "networkmanager" "wheel" "libvirtd" "kvm"];
+    extraGroups = [ "networkmanager" "wheel" "libvirtd" "kvm" "docker"];
     packages = with pkgs; [
       kdePackages.kate
     #  thunderbird
@@ -312,6 +312,9 @@ programs.nix-ld = {
     upgrade = "sudo nixos-rebuild switch --flake ~/dots/nixos#nixos --upgrade --impure";
   };
 ################################################################
+  virtualisation.docker = {
+    enable = true;
+  };
   # QEMU/KVM + libvirt6 o
   virtualisation.libvirtd = {
     enable = true;

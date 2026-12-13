@@ -32,7 +32,11 @@
 
     pixie-sddm.url = "github:xCaptaiN09/pixie-sddm";
     prismlauncher-nodrm.url =
-      "git+https://codeberg.org/mysteriosa/prismlauncher-nodrm";
+      "git+https://codeberg.org/mysteriosa/prismlauncher-nodrm?rev=fd4b5a5867ea99a721c506dfa0a0525b41565cb3";
+    
+    omp-nix.url = "github:yuxqiu/omp-nix";
+
+    savagewind.url = "github:Revivedx/SavageWindRecomp";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
@@ -65,6 +69,8 @@
                   textColor = "#E2E2E6";
                   fontFamily = "JetBrains Mono";
                 };
+              omp = inputs.omp-nix.packages.${prev.stdenv.hostPlatform.system}.default;
+              botw = inputs.savagewind.packages.${prev.stdenv.hostPlatform.system}.default;
             })
           ];
         }
