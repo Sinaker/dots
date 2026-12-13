@@ -33,6 +33,22 @@
     cores = 8;
   };
 
+  ##########################################################
+  # Mincraft
+  nixpkgs.overlays = [
+    inputs.prismlauncher-nodrm.overlays.default
+  ];
+
+  nix.settings = {
+    substituters = [
+      "https://prismlauncher-nodrm.cachix.org"
+    ];
+
+    trusted-public-keys = [
+      "prismlauncher-nodrm.cachix.org-1:WBEIX+tR4W4fE3tHDlGIGp3gyHbljnG97LfJpjCr3oQ="
+    ];
+  };
+  ##########################################################
   # Set your time zone.
   time.timeZone = "Asia/Kolkata";
 
@@ -151,6 +167,7 @@
     zapzap # Whatsapp
     p7zip
     ghostty
+    qbittorrent
     cloudflared
     
     # Clipboard

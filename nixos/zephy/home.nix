@@ -9,6 +9,7 @@ in
     inputs.nix-flatpak.homeManagerModules.nix-flatpak
     inputs.caelestia-shell.homeManagerModules.default
   ];
+  
 
   home.username = "zephy";
   home.homeDirectory = "/home/zephy";
@@ -80,6 +81,7 @@ in
     discord
     pinta
     gnome-calculator
+    prismlauncher-nodrm
   ];
 
 

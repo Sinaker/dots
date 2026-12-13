@@ -202,6 +202,20 @@
     "nixpkgs_3": {
       "locked": {
         "lastModified": 1794386569,
+        "narHash": "sha256-W60urNAgQVS8bhNWH0bQsYoiagds8m38oTDUjEOM9FE=",
+        "rev": "d4f25a3e562008648d45bcf2d70bcc7422cad84e",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1117658.d4f25a3e5620/nixexprs.tar.zst"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "ref": "nixos-unstable",
+        "type": "indirect"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1794386569,
         "narHash": "sha256-x9sADJvoVG0L6RejZB+/BB4YiGZFBZrfTlhF4uBq1tQ=",
         "owner": "NixOS",
         "repo": "nixpkgs",
@@ -232,6 +246,24 @@
         "owner": "xCaptaiN09",
         "repo": "pixie-sddm",
         "type": "github"
+      }
+    },
+    "prismlauncher-nodrm": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1795858647,
+        "narHash": "sha256-q7X2izg3xdZJv7pWsEfzNEtqpOyha6GU8Z5zPWSowmw=",
+        "ref": "refs/heads/main",
+        "rev": "fd4b5a5867ea99a721c506dfa0a0525b41565cb3",
+        "revCount": 34,
+        "type": "git",
+        "url": "https://codeberg.org/mysteriosa/prismlauncher-nodrm"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://codeberg.org/mysteriosa/prismlauncher-nodrm"
       }
     },
     "quickshell": {
@@ -285,6 +317,7 @@
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
         "pixie-sddm": "pixie-sddm",
+        "prismlauncher-nodrm": "prismlauncher-nodrm",
         "ytm-rs": "ytm-rs",
         "zen-browser": "zen-browser"
       }
@@ -306,7 +339,7 @@
     },
     "ytm-rs": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
         "lastModified": 1796774415,

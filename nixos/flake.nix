@@ -31,6 +31,8 @@
     ytm-rs.url = "github:grapedjuice/ytm-rs";
 
     pixie-sddm.url = "github:xCaptaiN09/pixie-sddm";
+    prismlauncher-nodrm.url =
+      "git+https://codeberg.org/mysteriosa/prismlauncher-nodrm";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
