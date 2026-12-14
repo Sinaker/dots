@@ -81,7 +81,6 @@ in
     discord
     pinta
     gnome-calculator
-    prismlauncher-nodrm
     omp
     botw
   ];
