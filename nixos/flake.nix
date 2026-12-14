@@ -33,6 +33,7 @@
     pixie-sddm.url = "github:xCaptaiN09/pixie-sddm";
 
     omp-nix.url = "github:yuxqiu/omp-nix";
+    orca.url = "github:stslex/orca-nix";
 
     savagewind.url = "github:Revivedx/SavageWindRecomp";
   };
@@ -68,6 +69,7 @@
                 };
 
               omp = inputs.omp-nix.packages.${prev.stdenv.hostPlatform.system}.default;
+              orca = inputs.orca.packages.${prev.stdenv.hostPlatform.system}.default;
 
               botw = inputs.savagewind.packages.${prev.stdenv.hostPlatform.system}.default;
             })

@@ -74,6 +74,7 @@ in
 
   # Native Nix packages
   home.packages = with pkgs; [
+    gh
     fastfetch
     tree
     qdirstat
@@ -82,6 +83,8 @@ in
     pinta
     gnome-calculator
     omp
+    orca
+
     botw
   ];
 
@@ -94,6 +97,7 @@ in
       "io.github.TeamWheelWizard.WheelWizard"
       "com.super_productivity.SuperProductivity"
       "info.cemu.Cemu"
+      "com.rustdesk.RustDesk"
     ];
   };
 
