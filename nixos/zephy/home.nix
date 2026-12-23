@@ -84,6 +84,7 @@ in
     gnome-calculator
     omp
     orca
+    localsend
 
     botw
   ];

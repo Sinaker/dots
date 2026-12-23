@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 
 {
@@ -31,6 +31,15 @@
   nix.settings = {
     max-jobs = 2;
     cores = 8;
+  };
+
+  services.logind = {
+    settings = {
+      Login = {
+        HandlePowerKey = "suspend";
+        HandlePowerKeyLongPress = "poweroff";
+      };
+    };
   };
 
   ##########################################################
@@ -91,6 +100,8 @@
 
   # Enable Bluetooth
   hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
+  services.dbus.packages = [ pkgs.bluez ];
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
@@ -143,6 +154,11 @@
     wget
     git
     hyprpolkitagent
+    ffmpeg
+    chromium
+    vlc
+    nomacs
+
     jq
     unzip
     kdePackages.dolphin
@@ -182,6 +198,7 @@
     
     # Langs
     python3
+    uv
 
     # FOR CAELESTIA
     hyprmod 
@@ -306,6 +323,9 @@ programs.nix-ld = {
   virtualisation.docker = {
     enable = true;
   };
+  systemd.services.docker.wantedBy = lib.mkForce [];
+  systemd.sockets.docker.wantedBy = lib.mkForce [];
+
   # QEMU/KVM + libvirt6 o
   virtualisation.libvirtd = {
     enable = true;

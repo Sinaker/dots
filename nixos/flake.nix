@@ -58,8 +58,15 @@
 
               pixie =
                 inputs.pixie-sddm.packages.${prev.stdenv.hostPlatform.system}.pixie-sddm.override {
-                  background = ./assets/hollow-lock.jpg;
-                  avatar = ./assets/avatar.png;
+                  avatar = builtins.path {
+                    path = /home/zephy/Pictures/pfp.jpeg;
+                    name = "avatar";
+                  };
+
+                  background = builtins.path {
+                    path = /home/zephy/Pictures/wallpapers/hollow-lock2.jpg;
+                    name = "hollow-lock2";
+                  };
 
                   accentColor = "#3F5F91";
                   autoColor = true;
