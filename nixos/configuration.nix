@@ -44,6 +44,15 @@
 
   ##########################################################
   # Mincraft
+  nix.settings = {
+    substituters = [
+      "https://prismlauncher-nodrm.cachix.org"
+    ];
+
+    trusted-public-keys = [
+      "prismlauncher-nodrm.cachix.org-1:WBEIX+tR4W4fE3tHDlGIGp3gyHbljnG97LfJpjCr3oQ="
+    ];
+  };
   ##########################################################
   # Set your time zone.
   time.timeZone = "Asia/Kolkata";
@@ -88,6 +97,11 @@
   };
   # services.desktopManager.plasma6.enable = true;
   programs.kdeconnect.enable = true;
+  programs.fish.enable = true;
+  
+  ######## STUPID PYTHON #############
+  documentation.doc.enable = false;
+
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -100,7 +114,7 @@
 
   # Enable Bluetooth
   hardware.bluetooth.enable = true;
-  services.blueman.enable = true;
+  # services.blueman.enable = true;
   services.dbus.packages = [ pkgs.bluez ];
 
   # Enable sound with pipewire.
@@ -234,11 +248,20 @@
     # Wine (for Windows SSF2 versions)
     wineWow64Packages.stableFull
     winetricks
+
+    # Minecraft
+    prismlauncher-nodrm
   ];
-   programs.steam = {
+  programs.steam = {
     enable = true;
-    remotePlay.openFirewall = true;
-    dedicatedServer.openFirewall = true;
+
+    package = pkgs.steamWithMillennium.override {
+      extraEnv = let
+        sls = inputs.sls-steam.packages.${pkgs.stdenv.hostPlatform.system}.sls-steam;
+      in {
+        LD_AUDIT = "${sls}/library-inject.so:${sls}/SLSsteam.so";
+      };
+    };
   };
 
   hardware.graphics = {

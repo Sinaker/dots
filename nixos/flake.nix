@@ -1,4 +1,3 @@
-
 {
   description = "NixOS configuration";
 
@@ -23,7 +22,6 @@
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.caelestia-cli.follows = "caelestia-cli";
       inputs.quickshell.url = "github:quickshell-mirror/quickshell";
     };
 
@@ -35,7 +33,16 @@
     omp-nix.url = "github:yuxqiu/omp-nix";
     orca.url = "github:stslex/orca-nix";
 
+    sls-steam = {
+      url = "github:AceSLS/SLSsteam";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     savagewind.url = "github:Revivedx/SavageWindRecomp";
+
+    prismlauncher-nodrm = {
+      url = "git+https://codeberg.org/mysteriosa/prismlauncher-nodrm";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
@@ -49,6 +56,7 @@
       modules = [
         {
           nixpkgs.overlays = [
+            # Custom package overlays
             (final: prev: {
               zen-browser =
                 inputs.zen-browser.packages.${prev.stdenv.hostPlatform.system}.default;
@@ -76,9 +84,15 @@
                 };
 
               omp = inputs.omp-nix.packages.${prev.stdenv.hostPlatform.system}.default;
+
               orca = inputs.orca.packages.${prev.stdenv.hostPlatform.system}.default;
 
               botw = inputs.savagewind.packages.${prev.stdenv.hostPlatform.system}.default;
+
+              # Use prismlauncher-nodrm's own pinned nixpkgs instead of applying
+              # its overlay to nixpkgs-unstable (which bumped PrismLauncher to 12.0.0)
+              prismlauncher-nodrm =
+                inputs.prismlauncher-nodrm.packages.${prev.stdenv.hostPlatform.system}.default;
             })
           ];
         }
@@ -91,6 +105,7 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
+            backupFileExtension = "backup";
 
             extraSpecialArgs = {
               inherit inputs;

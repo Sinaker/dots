@@ -17,8 +17,7 @@ in
 
   #########################
   # DOTS
-  xdg.configFile."hypr".source =
-    "${config.home.homeDirectory}/dots/config/hypr";
+  xdg.configFile."hypr".source = "${config.home.homeDirectory}/dots/config/hypr";
   #########################
   programs.bash = {
     enable = true;
@@ -27,6 +26,28 @@ in
       export PATH="$HOME/.local/bin:$PATH"
     '';
   };
+
+  ###############################
+  # FISH
+  programs.fish = {
+    enable = true;
+
+    # Disable welcome message
+    interactiveShellInit = ''
+      set fish_greeting
+    '';
+
+    # Aliases
+    shellAliases = {
+      ll = "eza -la";
+      ls = "eza";
+      cat = "bat";
+      rebuild = "sudo nixos-rebuild switch";
+      update = "sudo nixos-rebuild switch --upgrade";
+      c = "clear";
+    };
+  };
+  ####################################
 
   home.pointerCursor = {
     enable = true;
@@ -117,7 +138,6 @@ in
         { id = "bluetooth"; enabled = true; }
         { id = "battery"; enabled = true; }
       ];
-      paths.wallpaperDir = "~/Pictures/wallpaper";
       services = {
         audioIncrement = 5;
         maxVolume = 1.3;
